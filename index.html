@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ConfeitaPro</title>
+  <meta name="theme-color" content="#FDF8F5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ConfeitaPro" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background-color: #FDF8F5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #4A3525;
+      overflow: hidden;
+    }
+    #loader {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 100%; padding: 24px; text-align: center;
+    }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid #F3D9DC;
+      border-top-color: #8C5A3C;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    iframe {
+      width: 100%; height: 100%;
+      border: none; display: none;
+    }
+    .erro {
+      max-width: 340px; font-size: 15px; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner" id="spinner"></div>
+    <p id="msg">Abrindo seu ConfeitaPro...</p>
+  </div>
+  <iframe id="appFrame" allow="clipboard-write"></iframe>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const urlParam = params.get("app");
+    const STORAGE_KEY = "confeitapro_client_url";
+
+    if (urlParam && urlParam.startsWith("https://")) {
+      localStorage.setItem(STORAGE_KEY, urlParam);
+    }
+
+    const savedUrl = localStorage.getItem(STORAGE_KEY);
+    const frame = document.getElementById("appFrame");
+    const loader = document.getElementById("loader");
+
+    if (savedUrl) {
+      frame.src = savedUrl;
+      frame.onload = () => {
+        loader.style.display = "none";
+        frame.style.display = "block";
+      };
+    } else {
+      document.getElementById("spinner").style.display = "none";
+      document.getElementById("msg").className = "erro";
+      document.getElementById("msg").innerHTML =
+        "<strong>Link do sistema não encontrado.</strong><br><br>Abra primeiro o link exclusivo enviado pelo suporte do ConfeitaPro antes de adicionar à tela inicial.";
+    }
+  </script>
+</body>
+</html>
